@@ -58,6 +58,23 @@ Talk to Khoa in Vietnamese. Write the quiz content (prompts, options, explanatio
 - Put tables and prose in separate blocks. Never put explanations or definitions in code blocks. Never use Mermaid.
 - When a rule changed recently, say which version applies to the examined year.
 
+### Spell out every list, Act or rule the explanation relies on
+
+Khoa wants to see **what is on the list and when it applies**, not just its name. Whenever an explanation names a statutory list, schedule, Act, section, regulation, scheme or concession (e.g. GST blocked input tax under regulations 26 and 27, the Fourth Schedule, the Work Injury Compensation Act, a collective agreement under the Industrial Relations Act, s 10(1), s 15, a s 24 election, s 10D, the foreign-sourced income exemption, NSman relief), do not stop at the name. Add a box headed `**📋 <rule> in full**` just before the **📚 Source** line:
+
+- **The whole list, not only the items in the question**, one row per item, with its exception or scope (e.g. "medical insurance: claimable only if obligatory under the WICA or a collective agreement").
+- **For an Act, scheme or election:** what it requires, who it covers (thresholds such as "$2,600 a month"), when it is available, and its effect, so it is clear in which cases the rule changes the answer.
+- **A "This question" column** marking which items appear in the question (✓ option or statement letter plus a few words), and `—` for the rest.
+- **"How to apply it in a question"** steps, plus the signal words in the facts that point each way (e.g. "required by law", "under the collective agreement" → claimable; "optional", "voluntary", "staff and their families" → blocked).
+- **Common traps:** items that look similar but are not on the list, and contrasts with a neighbouring rule (exempt v zero-rated, deemed supply v non-supply).
+
+Also:
+
+- Never leave a list the answer depends on as "e.g." or "including". Give it in full, or say which source lists it in full.
+- Take the list from the most current source (exam guide appendix > official guidance such as IRAS or MOM > coursebook > notes) and cite it in **📚 Source**. Flag any difference between Khoa's notes and the official list.
+- Every question is read on its own, so repeat the full box in each question that relies on the rule. Where a list is only mentioned in passing (e.g. "all input tax except blocked input tax"), a compact one-paragraph version is enough.
+- Write the content as reusable blocks (one per rule) in the editing script, so the same wording is used in every question.
+
 ## 4. Plugin format (KLE CBE playable-quiz)
 
 ```yaml
@@ -101,6 +118,7 @@ quiz:
 3. **Consistency check (script):** for each question, the "Answer: X" in the explanation must equal `correctAnswer`; the "why wrong" list must not include the correct letter; options must be A to D in order.
 4. **Answer balance:** count correct letters per file. If skewed, swap option positions for non-numeric questions and re-letter the explanation (swap every `**X**` reference and the "Answer: X" line), keeping numeric options in order. Re-run step 3.
 5. **Source check:** re-check any rate, threshold or date against the exam guide; record which source each fact came from.
+6. **List completeness check:** search every explanation for words that name a rule or list ("blocked", "listed", "Schedule", "Act", "section", "regulation", "scheme", "concession", "e.g.", "including"). Each hit must either have a full 📋 box (section 3) or be a passing mention with the compact version.
 
 ## 6. Editing files Khoa is already using (keep his progress)
 
@@ -109,6 +127,8 @@ The plugin identifies saved progress by a **fingerprint** of each block: quiz `c
 - Changing only explanations (or scenario wording) keeps progress. Before writing back, prove that everything outside the explanation blocks is byte-identical to the current file.
 - Changing a prompt, an option, the correct answer or `contentVersion` resets that block's progress (the old attempt is archived, not deleted). If a fix needs that, tell Khoa which block will reset and ask first.
 - Work on the file in his vault folder itself: confirm its checksum matches your copy, edit a copy, validate it, then write it back with a modified-time guard. Touch only the files he names.
+- Before writing back, copy the original files and the plugin's `progress.json` to a dated backup folder **outside the vault** with a `.bak` extension (a `.md` copy inside the vault would be parsed as a second quiz with the same ids). After writing, re-read `progress.json` and confirm each quiz still has its saved answers.
+- When Khoa asks for a review first ("note lại, chưa sửa gì"), list the questions to change, grouped by chapter, with the question id and what is missing, and change nothing until he says so.
 
 ## 7. Delivering
 
